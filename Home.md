@@ -2,10 +2,10 @@
 # Pre-Requisites
 Before you start, you need a couple of things
 
-- [[Plex Server|Getting Your Server]]: URL to your plex server
-- [[Plex Token|Getting Your Plex Token]]: Plex token to allow communication to your plex server
-- [[Library Section Directory path|Getting your Library Section Directory Path]]: path to your folder where your music and playlists are located
-- [[Playlists are prepped for upload|Setting up your Playlists]]:
+- [Plex Server](#Getting-Your-Server): URL to your plex server
+- [Plex Token](#Getting-Your-Plex-Token): Plex token to allow communication to your plex server
+- [Library Section Directory path](#Getting-your-Library-Section-Directory-Path): path to your folder where your music and playlists are located
+- [Playlists are prepped for upload](#Setting-up-your-Playlists):
     - Tracks inside your playlist need to be inside your plex Library Section Directory
     - Playlist files should be inside your Library Section Directory
 
@@ -42,7 +42,7 @@ This is your Library Section Directory Path. You can add more than one directory
 
 ## Setting up your Playlists
 In order to make sure your playlists are loaded properly you need to make sure of two things:
-- Tracks inside your playlist files use the same path as your desired [[Library Section Directory|Getting your Library Section Directory Path]]. The [[Playlist Tab|Converting Path in Playlist files]] can help with that. Example:
+- Tracks inside your playlist files use the same path as your desired [Library Section Directory](#Getting-your-Library-Section-Directory-Path). The [Playlist Tab](#Converting-Path-in-Playlist-files) can help with that. Example:
 
 ![Screenshot from 2023-08-23 17-00-22](https://github.com/rchr157/plex-playlists/assets/31231317/33cd4a60-719c-4672-82e7-7a216e4c3208)
 
@@ -68,14 +68,14 @@ The library section for my main music collection is located in `/data/music/main
 # Uploading a Playlist
 
 Make sure you've met the pre-requisites already.
-- If you need to change the path to the tracks you can do that in the [[Playlist Tab|Converting Path in Playlist files]]
+- If you need to change the path to the tracks you can do that in the [Playlist Tab](#Converting-Path-in-Playlist-files)
 
 1. Go to the Plex Tab
 4. Connect to your plex by clicking the `Connect` button. 
 5. Select which Library Section you want to upload to.
 7. Click the `Upload` button and select which playlists you want to upload.
 
-If you run into issues, take a look at the [[Troubleshooting section|Troubleshooting Tips]]
+If you run into issues, take a look at the [Troubleshooting section](#Troubleshooting-Tips)
 
 
 # Downloading a Playlist
@@ -95,7 +95,7 @@ Make sure you've met the pre-requisites already.
 2. Enter Export path where you want your converted playlists to be saved at.
 3. Go to the Playlist Tab.
 4. Select what the correct path should be.
-    - This should match the Library Section Directory you will be uploading to. [[See here|Getting your Library Section Directory Path]]
+    - This should match the Library Section Directory you will be uploading to. [See here](#Getting-your-Library-Section-Directory-Path)
 5. Click on `Convert` button.
 6. Select playlists to convert.
 
