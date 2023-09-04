@@ -101,13 +101,11 @@ Make sure you've met the pre-requisites already.
 
 
 # Troubleshooting Tips:
-Sometimes things don't work out the way we expect them
-## Response 500 Internal Error
-This error can occur for a couple different reasons:
-- The path you are telling plex to look for your playlist is not correct:
-    - Double check where your playlists are located, and make sure the path you are providing to plex matches
+Sometimes things don't work out the way we expect them. If you are encountering issues, check the following:
 - If you don't have existing playlists in your library section, you may need to create a playlist on the plex server first then try uploading.
-
-## It says the playlists were uploaded, but I don't see them anywhere
+- The path you are telling plex to look for your playlist is not correct:
+    - Double check your playlists are located inside the directory of the library section you are trying to upload.
+    - Double check the path you in your playlists match the directory of the library section you are trying to upload.
 - Double check the path inside your playlist to the tracks, it should start with the same path as the folder for your library section.
-- Make sure the playlists are in the folder you are telling plex they are located at 
+- Make sure the playlists are in the folder you are telling plex they are located at.
+- Try restarting your server then try uploading again.
