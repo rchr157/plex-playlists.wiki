@@ -1,38 +1,10 @@
-## Setting up your Playlists
-In order to make sure your playlists are loaded properly you need to make sure of two things:
-- Tracks inside your playlist files use the same path as your desired [Library Section Directory](#Getting-your-Library-Section-Directory-Path). The [Playlist Tab](#Converting-Path-in-Playlist-files) can help with that. Example:
-
-![Screenshot from 2023-08-23 17-00-22](https://github.com/rchr157/plex-playlists/assets/31231317/33cd4a60-719c-4672-82e7-7a216e4c3208)
-
-
-- The playlist files need to be inside your Library Section Directory.Example:
-
-The library section for my main music collection is located in `/data/music/main`, I made a folder for my playlists named `__Playlists` that sits along all my artist folders.
-```
-├── /data/music/main
-│   ├── __Playlists
-│   │   ├── 1-Test.m3u
-│   │   ├── Playlist2.m3u
-│   │   ├── Playlist3.m3u
-│   ├── Artist1
-│   │   ├── Album1
-│   │   │   ├── 01 - track1.mp3
-│   │   │   ├── 02 - track2.mp3
-│   │   │   ├── 03 - track3.mp3
-...
-
-```
-
-
-
-
 # Downloading Playlists as M3U
 ## From Plex
 1. Connect to Plex. Once connected you should see the dropdown option show your different libraries.
 
 ![2023-10-13 11-54-51_Plex_connected](https://github.com/rchr157/plex-playlists/assets/31231317/f90f45dc-2f00-46db-b3b9-d7585978903b)
 
-2. Select which library you want to operate in.
+2. Select which library you want to operate in. The directory path for that library will be shown beneath the library section and will be used when exporting to an m3u file. If you want a different path to be used, you can go to the Playlist tab and use the `Convert` button to change the path.
 
 ![2023-10-13 11-55-12_Plex_Sectionselected](https://github.com/rchr157/plex-playlists/assets/31231317/b616a981-f0ce-4cbb-b79e-61b80e657351)
 
@@ -47,7 +19,7 @@ The library section for my main music collection is located in `/data/music/main
 
 ![2023-10-13 11-55-31_Spotify_connected](https://github.com/rchr157/plex-playlists/assets/31231317/ef9a7b37-aae6-4da1-9977-9cc8118b511f)
 
-2. Select which playlists you want to download. You can select a single playlist or multiple. 
+2. Select which playlists you want to download. You can select a single playlist or multiple. A default directory path will be shown at the top and will be used when exporting to an m3u file. If you want a different path to be used, you can go to the Playlist tab and use the `Convert` button to change the path. 
 
 ![2023-10-13 12-03-58_Spotify_multiselectplaylist](https://github.com/rchr157/plex-playlists/assets/31231317/9a4afbb4-dc6a-4232-ab73-43a3235f7301)
 
@@ -81,9 +53,11 @@ For new playlists, the playlist view will automatically update to show the newly
 # Transferring Playlist between Plex/Spotify
 1. Connect to Plex/Spotify.
 
+![2023-10-13 11-54-51_Plex_connected](https://github.com/rchr157/plex-playlists/assets/31231317/f90f45dc-2f00-46db-b3b9-d7585978903b)
 
 2. Select which playlists you want to transfer.
 
+![2023-10-13 12-03-43_Plex_multiselectplaylist](https://github.com/rchr157/plex-playlists/assets/31231317/19395ba0-9ccb-4da3-bf6a-ba9e9c19a9d2)
 
 3. Click on the `Transfer` Button. It will treat the originating playlist as the latest version, for example if transferring from Spotify to Plex, the Spotify playlist will be the latest version. This means it will add missing tracks from the Plex playlist, and remove missing tracks from the Spotify playlist.
 
@@ -94,7 +68,7 @@ For new playlists, the playlist view will automatically update to show the newly
 2. Enter Export path where you want your converted playlists to be saved at.
 3. Go to the Playlist Tab.
 4. Select what the correct path should be.
-    - This should match the Library Section Directory you will be uploading to. [See here](#Getting-your-Library-Section-Directory-Path)
+    - This should match the Plex Library Section Directory if you are uploading via POST. [See here](#Getting-your-Library-Section-Directory-Path)
 5. Click on `Convert` button.
 6. Select playlists to convert.
 
@@ -102,6 +76,45 @@ For new playlists, the playlist view will automatically update to show the newly
 If you have two versions of the same playlist and would like to combine and keep all tracks from both playlists, you can use the combine feature.
 1. Click on `Combine` Button.
 2. Select two files you want to combine
+
+
+# Push playlist to Plex via URL POST [WIP]
+There are two ways to import playlists into Plex. 
+1. The first way is by using the api to create/edit playlists and search and add individual tracks. This method is not 100% accurate, I've run into issues where it will not find a track in a library because it is a duplicate from another library. 
+2. The second way is to manually place the playlist file in the directory for the plex library and send a URL POST to let Plex know of the playlist. This is how most other plex playlist scripts do their imports. Follow the rest of the section to make sure you have everything ready.
+
+## Setting up your Playlists
+In order to make sure your playlists are loaded properly you need to make sure of two things:
+- Tracks inside your playlist files use the same path as your desired [Library Section Directory](#Getting-your-Library-Section-Directory-Path). The [Playlist Tab](#Converting-Path-in-Playlist-files) can help with changing the file paths in your m3u files to the correct path. Example:
+
+![Screenshot from 2023-08-23 17-00-22](https://github.com/rchr157/plex-playlists/assets/31231317/33cd4a60-719c-4672-82e7-7a216e4c3208)
+
+
+- The playlist files need to be inside your Library Section Directory.Example:
+
+The library section for my main music collection is located in `/data/music/main`, I made a folder for my playlists named `__Playlists` that sits along all my artist folders.
+```
+├── /data/music/main
+│   ├── __Playlists
+│   │   ├── 1-Test.m3u
+│   │   ├── Playlist2.m3u
+│   │   ├── Playlist3.m3u
+│   ├── Artist1
+│   │   ├── Album1
+│   │   │   ├── 01 - track1.mp3
+│   │   │   ├── 02 - track2.mp3
+│   │   │   ├── 03 - track3.mp3
+...
+
+```
+## Getting your Library Section Directory Path
+You can get the directory path from the Plex tab after selecting a library section. The directory path will be shown underneath selected library section. 
+
+## Pushing playlist via POST
+Coming Soon.
+1. On the Settings tab, set the default playlist directory to the location of your playlists in the plex library directory
+2. On the Settings tab, check the `Enable upload via POST` checkbox under the Plex Settings
+3. On the Plex Tab, click on the upload, and select the via POST option.
 
 
 
